@@ -3,125 +3,206 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Pacheco Modas</title>
+    <meta name="description" content="Pacheco Modas: moda feminina com estilo, conforto e personalidade.">
+    <title>Pacheco Modas | Moda feminina</title>
+
+    <!-- Bootstrap: componentes e modal da N2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body> 
-<!-- Corpo do projeto -->
-    <header>
-        <!-- Cabeçalho: marca e menu de navegação -->
-        <div class="logo>"
-            <h1>Pacheco Modas</h1>
-            <p>Seu estilo, sua essência</p>
-        </div>
-    
-        <nav>
+<body>
+    <!-- Cabeçalho e navegação principal -->
+    <header class="site-header">
+        <a class="logo" href="#inicio" aria-label="Ir para o início da Pacheco Modas">
+            <span>Pacheco</span> Modas
+            <small>Seu estilo, sua essência.</small>
+        </a>
+
+        <nav aria-label="Navegação principal">
             <ul>
-                <li>
-                    <a href="#inicio">Início</a></li>
-                <li>
-                    <a href="#produtos">Produtos</a></li>
-                <li>
-                    <a href="#sobre">Sobre Nós</a></li>
-                <li>
-                    <a href="#contato">Contato</a></li>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#sobre">Sobre nós</a></li>
+                <li><a href="#contato">Contato</a></li>
             </ul>
         </nav>
 
+        <button class="sacola-resumo" type="button" data-bs-toggle="modal" data-bs-target="#modalSacola" aria-label="Abrir sacola">
+            Sacola <span id="contadorSacola">0</span>
+        </button>
     </header>
 
     <main>
-        <!-- Conteúdo principal da página -->
+        <!-- Banner principal -->
         <section class="banner" id="inicio">
-        <!-- Banner principal da coleção -->
-
             <div class="banner-conteudo">
-
-                <p>Coleção 2026</p>
-                <h2>Vista seu estilo.</h2>
-                <p>Descubra peças que combinam com você.</p>
-                <a href="#produtos">Conheça nossa coleção</a>
-
+                <p class="eyebrow">Coleção 2026</p>
+                <h1>Moda que acompanha<br>o seu momento.</h1>
+                <p class="banner-descricao">Peças femininas pensadas para expressar a sua personalidade todos os dias.</p>
+                <a class="botao-principal" href="#produtos">Explorar coleção</a>
             </div>
-
         </section>
+
+        <!-- Benefícios da loja -->
+        <section class="beneficios" aria-label="Benefícios da Pacheco Modas">
+            <article><strong>Compra segura</strong><span>Ambiente protegido</span></article>
+            <article><strong>Peças selecionadas</strong><span>Conforto e estilo</span></article>
+            <article><strong>Atendimento próximo</strong><span>Fale com a nossa equipe</span></article>
+        </section>
+
+        <!-- Catálogo com filtro jQuery -->
         <section class="produtos-destaque" id="produtos">
+            <div class="titulo-secao">
+                <p class="eyebrow">Seleção especial</p>
+                <h2>Produtos em destaque</h2>
+                <p>Escolha uma categoria para encontrar a peça ideal.</p>
+            </div>
 
-            <h2>produtos em destaque</h2>
+            <div class="filtros" aria-label="Filtrar produtos por categoria">
+                <button class="filtro-btn ativo btn" type="button" data-filtro="todos">Todos</button>
+                <button class="filtro-btn btn" type="button" data-filtro="vestidos">Vestidos</button>
+                <button class="filtro-btn btn" type="button" data-filtro="blusas">Blusas</button>
+                <button class="filtro-btn btn" type="button" data-filtro="calcas">Calças</button>
+            </div>
+
             <div class="grade-produtos">
-
-                <article class="produto">
-
-                    <img src="img/vestido-aurora.jpg" alt="Vestido Aurora rosa">
-                    <h3>Vestido Aurora</h3>
-                    <p class="preco">R$ 129,90</p>
-                    <a href="pages/produtos.html">Ver produto</a>
-                    
+                <article class="produto" data-categoria="vestidos" data-nome="Vestido Aurora" data-preco="129.90" data-imagem="img/vestido-aurora.jpg" data-descricao="Vestido midi rosa com mangas delicadas e caimento leve.">
+                    <img src="img/vestido-aurora.jpg" alt="Modelo usando o Vestido Aurora rosa">
+                    <div class="produto-conteudo">
+                        <span class="categoria">Vestidos</span>
+                        <h3>Vestido Aurora</h3>
+                        <p class="preco">R$ 129,90</p>
+                        <div class="acoes-produto">
+                            <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                            <button class="btn-sacola" type="button">Adicionar</button>
+                        </div>
+                    </div>
                 </article>
 
-                <article class="produto">
-
-                    <img src="img/blusa-bella.jpg" alt="Blusa Bella feminina">
-                    <h3>Blusa Bella</h3>
-                    <p class="preco">R$ 79,90</p>
-                    <a href="pages/produtos.html">Ver produto</a>
-
+                <article class="produto" data-categoria="blusas" data-nome="Blusa Bella" data-preco="79.90" data-imagem="img/blusa-bella.jpg" data-descricao="Blusa floral em tons suaves, ideal para combinações elegantes.">
+                    <img src="img/blusa-bella.jpg" alt="Modelo usando a Blusa Bella floral">
+                    <div class="produto-conteudo">
+                        <span class="categoria">Blusas</span>
+                        <h3>Blusa Bella</h3>
+                        <p class="preco">R$ 79,90</p>
+                        <div class="acoes-produto">
+                            <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                            <button class="btn-sacola" type="button">Adicionar</button>
+                        </div>
+                    </div>
                 </article>
 
-                <article class="produto">
-                    <img src="img/calca-sofia.jpg" alt="Calça Sofia feminina">
-                    <h3>Calça Sofia</h3>
-                    <p class="preco">R$ 109,90</p>
-                    <a href="pages/produtos.html">Ver produto</a>
-
+                <article class="produto" data-categoria="calcas" data-nome="Calça Sofia" data-preco="109.90" data-imagem="img/calca-sofia.jpg" data-descricao="Calça de alfaiataria rosa com cintura alta e acabamento sofisticado.">
+                    <img src="img/calca-sofia.jpg" alt="Modelo usando a Calça Sofia rosa">
+                    <div class="produto-conteudo">
+                        <span class="categoria">Calças</span>
+                        <h3>Calça Sofia</h3>
+                        <p class="preco">R$ 109,90</p>
+                        <div class="acoes-produto">
+                            <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                            <button class="btn-sacola" type="button">Adicionar</button>
+                        </div>
+                    </div>
                 </article>
-                
             </div>
-
+            <p id="semProdutos" class="sem-produtos" hidden>Nenhum produto encontrado nesta categoria.</p>
         </section>
+
+        <!-- História da loja -->
         <section class="sobre" id="sobre">
+            <img src="img/sobre-pacheco-modas.jpg" alt="Cliente escolhendo roupas em uma boutique de tons rosados">
             <div class="sobre-texto">
+                <p class="eyebrow">Nossa história</p>
                 <h2>Sobre a Pacheco Modas</h2>
-                <p>
-                    A Pacheco Modas nasceu com o propósito de oferecer moda acessível, moderna e cheia de personalidade.
-                </p>
-                <p>
-                    Nossa coleção reúne peças pensadas para diferentes estilos e momentos, valorizando conforto e elegância.
-                </p>
+                <p>A Pacheco Modas nasceu para mostrar que moda acessível pode ser moderna, confortável e cheia de identidade.</p>
+                <p>Selecionamos peças versáteis para acompanhar diferentes momentos, do cotidiano a ocasiões especiais.</p>
+                <a class="link-texto" href="#contato">Fale com a gente <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
 
+        <!-- Formulário com validação JavaScript -->
+        <section class="contato" id="contato">
+            <div class="titulo-secao">
+                <p class="eyebrow">Vamos conversar?</p>
+                <h2>Entre em contato</h2>
+                <p>Envie sua mensagem e retornaremos assim que possível.</p>
             </div>
 
-            <img src="img/sobre-pacheco-modas.jpg" alt="Mulher escolhendo roupas na Pacheco Modas">
-
-        </section>
-        <section class="contato" id="contato">
-            <h2>entre em contato</h2>
-            <form>
-                <label for="nome">Nome</label>
-                <input type="text" id="nome" name="nome" required>
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" required>
-                <label for="mensagem">Mensagem</label>
-                <textarea id="mensagem" name="mensagem" required></textarea>
-                <button type="submit">Enviar mensagem</button>
-            
+            <form id="formContato" novalidate>
+                <div class="campo-formulario">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="erroNome">
+                    <small class="mensagem-erro" id="erroNome"></small>
+                </div>
+                <div class="campo-formulario">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erroEmail">
+                    <small class="mensagem-erro" id="erroEmail"></small>
+                </div>
+                <div class="campo-formulario">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" aria-describedby="erroMensagem"></textarea>
+                    <small class="mensagem-erro" id="erroMensagem"></small>
+                </div>
+                <button class="botao-principal" type="submit">Enviar mensagem</button>
+                <p class="sucesso-envio" id="sucessoEnvio" role="status" aria-live="polite"></p>
             </form>
-
         </section>
-
     </main>
-    
+
+    <!-- Rodapé -->
     <footer>
-    <!-- Rodapé da página -->
-        <h2>Pacheco Modas</h2>
-        <p>Seus estilo, sua essência</p>
-        <p>© 2026 Pacheco Modas. Todos os direitos reservados.</p>
-
-
+        <a class="logo logo-rodape" href="#inicio"><span>Pacheco</span> Modas</a>
+        <p>Seu estilo, sua essência.</p>
+        <p>© 2026 Pacheco Modas. Projeto de Jakson Pacheco.</p>
+        <p>Email: jaksonrkk15@gmail.com.</p>
     </footer>
 
-</body>
+    <!-- Modal Bootstrap: detalhes do produto -->
+    <div class="modal fade" id="modalProduto" tabindex="-1" aria-labelledby="modalProdutoTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-produto">
+                <button type="button" class="btn-fechar" data-bs-dismiss="modal" aria-label="Fechar">×</button>
+                <img id="modalProdutoImagem" src="" alt="">
+                <div class="modal-body">
+                    <span id="modalProdutoCategoria" class="categoria"></span>
+                    <h2 id="modalProdutoTitulo"></h2>
+                    <p id="modalProdutoDescricao"></p>
+                    <p id="modalProdutoPreco" class="preco"></p>
+                    <button id="modalAdicionarSacola" class="botao-principal" type="button" data-bs-dismiss="modal">Adicionar à sacola</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <!-- Modal Bootstrap: sacola -->
+    <div class="modal fade" id="modalSacola" tabindex="-1" aria-labelledby="modalSacolaTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-sacola">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-4" id="modalSacolaTitulo">Sua sacola</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="listaSacola" class="lista-sacola"></ul>
+                    <p id="sacolaVazia" class="sacola-vazia">Sua sacola ainda está vazia.</p>
+                    <p class="total-sacola">Total: <strong id="totalSacola">R$ 0,00</strong></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="limparSacola" class="btn btn-outline-secondary" type="button">Limpar sacola</button>
+                    <button class="botao-principal" type="button" data-bs-dismiss="modal">Continuar comprando</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery: filtro de produtos da N2 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
 </html>
