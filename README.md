@@ -2,11 +2,11 @@
 
 ## Aluno
 
-Jakson Pacheco Pereira
+Jakson Pacheco Pereira - ADS 2 periodo
 
 ## Tema
 
-E-commerce simplificado de moda feminina, desenvolvido como projeto acadêmico da disciplina de Programação Web I.
+E-commerce simplificado de moda feminina, desenvolvido como projeto para a disciplina de Programação Web I.
 
 ## Sobre o projeto
 
@@ -57,7 +57,3 @@ pacheco-modas/
 ├── index.html
 └── README.md
 ```
-
-## Observação
-
-Os produtos, valores e imagens são fictícios e utilizados exclusivamente para fins acadêmicos.
