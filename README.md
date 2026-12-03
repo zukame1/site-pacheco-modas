@@ -25,8 +25,10 @@ A Pacheco Modas é uma loja de roupas femininas desenvolvido para o uso academic
 - Filtro de produtos por categoria;
 - Modal com detalhes do produto;
 - Sacola de compras com contador e total calculado;
+- Finalização de compra fictícia, com mensagem de confirmação;
 - Formulário com validação de nome, e-mail e mensagem;
 - Mensagens de erro e confirmação de envio;
+- Rolagem suave e animação de destaque ao navegar pelo menu;
 - Layout responsivo para desktop, tablet e celular.
 
 ## Como executar
@@ -44,6 +46,9 @@ pacheco-modas/
 ├── img/
 │   ├── blusa-bella.jpg
 │   ├── calca-sofia.jpg
+│   ├── conjunto-luna.jpg
+│   ├── saia-liz.jpg
+│   ├── salto-jade.jpg
 │   ├── sobre-pacheco-modas.jpg
 │   └── vestido-aurora.jpg
 ├── js/

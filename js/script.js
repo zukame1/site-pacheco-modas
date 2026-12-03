@@ -2,6 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const sacola = [];
     let produtoSelecionado = null;
+    const compraConfirmada = document.querySelector("#compraConfirmada");
 
     const formatarPreco = (valor) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(valor);
     const atualizarSacola = () => {
@@ -34,18 +35,73 @@ document.addEventListener("DOMContentLoaded", () => {
             produtoSelecionado = lerProduto(card);
             document.querySelector("#modalProdutoImagem").src = produtoSelecionado.imagem;
             document.querySelector("#modalProdutoImagem").alt = produtoSelecionado.nome;
+            const enquadramentos = {
+                vestidos: "center 22%",
+                blusas: "center 22%",
+                calcas: "center 62%",
+                saias: "center 62%",
+                calcados: "center bottom",
+                conjuntos: "center 22%"
+            };
+            document.querySelector("#modalProdutoImagem").style.objectPosition = enquadramentos[produtoSelecionado.categoria] || "center center";
             document.querySelector("#modalProdutoCategoria").textContent = produtoSelecionado.categoria;
             document.querySelector("#modalProdutoTitulo").textContent = produtoSelecionado.nome;
             document.querySelector("#modalProdutoDescricao").textContent = produtoSelecionado.descricao;
             document.querySelector("#modalProdutoPreco").textContent = formatarPreco(produtoSelecionado.preco);
         });
-        card.querySelector(".btn-sacola").addEventListener("click", () => { sacola.push(lerProduto(card)); atualizarSacola(); });
+        card.querySelector(".btn-sacola").addEventListener("click", () => {
+            sacola.push(lerProduto(card));
+            compraConfirmada.textContent = "";
+            atualizarSacola();
+        });
     });
 
     document.querySelector("#modalAdicionarSacola").addEventListener("click", () => {
-        if (produtoSelecionado) { sacola.push(produtoSelecionado); atualizarSacola(); }
+        if (produtoSelecionado) {
+            sacola.push(produtoSelecionado);
+            compraConfirmada.textContent = "";
+            atualizarSacola();
+        }
     });
-    document.querySelector("#limparSacola").addEventListener("click", () => { sacola.length = 0; atualizarSacola(); });
+    document.querySelector("#limparSacola").addEventListener("click", () => {
+        sacola.length = 0;
+        compraConfirmada.textContent = "";
+        atualizarSacola();
+    });
+
+    document.querySelector("#finalizarCompra").addEventListener("click", () => {
+        if (sacola.length === 0) {
+            compraConfirmada.textContent = "Adicione pelo menos um produto antes de finalizar a compra.";
+            compraConfirmada.style.color = "#c92a47";
+            return;
+        }
+
+        const quantidade = sacola.length;
+        const valorTotal = sacola.reduce((soma, produto) => soma + produto.preco, 0);
+        sacola.length = 0;
+        atualizarSacola();
+        compraConfirmada.textContent = `Compra fictícia concluída: ${quantidade} item(ns), total de ${formatarPreco(valorTotal)}. Obrigada por escolher a Pacheco Modas!`;
+        compraConfirmada.style.color = "#2f7a50";
+    });
+
+    // Navegação com rolagem animada e breve destaque da seção de destino.
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (evento) => {
+            const destino = document.querySelector(link.getAttribute("href"));
+            if (!destino) return;
+
+            evento.preventDefault();
+            const alturaCabecalho = document.querySelector(".site-header").offsetHeight;
+            const posicao = destino.getBoundingClientRect().top + window.scrollY - alturaCabecalho - 12;
+            window.scrollTo({ top: posicao, behavior: "smooth" });
+
+            window.setTimeout(() => {
+                destino.classList.remove("secao-destacada");
+                void destino.offsetWidth;
+                destino.classList.add("secao-destacada");
+            }, 550);
+        });
+    });
 
     const form = document.querySelector("#formContato");
     const campos = {

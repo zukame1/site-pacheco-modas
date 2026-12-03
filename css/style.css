@@ -15,6 +15,7 @@ body { background: var(--rosa-suave); color: var(--texto); font-family: "DM Sans
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 img { display: block; max-width: 100%; }
+section { scroll-margin-top: 96px; }
 
 /* Cabeçalho */
 .site-header { align-items: center; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(232, 31, 99, 0.08); display: flex; justify-content: space-between; padding: 18px 8%; position: sticky; top: 0; z-index: 100; }
@@ -59,7 +60,20 @@ nav a:hover, nav a:focus-visible { color: var(--rosa); }
 .grade-produtos { display: grid; gap: 26px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 auto; max-width: 1220px; }
 .produto { background: var(--branco); border: 1px solid #f7e5ec; border-radius: 14px; box-shadow: var(--sombra); overflow: hidden; text-align: left; transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .produto:hover { box-shadow: 0 20px 40px rgba(95, 32, 56, 0.18); transform: translateY(-6px); }
-.produto > img { height: 330px; object-fit: cover; object-position: center top; width: 100%; }
+.produto > img {
+    aspect-ratio: 3 / 4;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Cada tipo de produto preserva a região mais importante da foto vertical. */
+.produto[data-categoria="vestidos"] > img,
+.produto[data-categoria="blusas"] > img,
+.produto[data-categoria="conjuntos"] > img { object-position: center 22%; }
+.produto[data-categoria="calcas"] > img,
+.produto[data-categoria="saias"] > img { object-position: center 62%; }
+.produto[data-categoria="calcados"] > img { object-position: center bottom; }
 .produto-conteudo { padding: 20px; }
 .categoria { color: var(--rosa); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .produto h3 { color: var(--texto); font-family: "Playfair Display", Georgia, serif; font-size: 1.45rem; margin: 5px 0 4px; }
@@ -70,6 +84,16 @@ nav a:hover, nav a:focus-visible { color: var(--rosa); }
 .btn-sacola { background: var(--rosa); border: 1px solid var(--rosa); color: var(--branco); }
 .btn-detalhes:hover, .btn-sacola:hover { filter: brightness(0.94); }
 .sem-produtos { color: var(--texto-suave); margin-top: 25px; text-align: center; }
+
+/* Destaque aplicado ao destino depois de um clique no menu */
+@keyframes destacarSecao {
+    0%, 100% { box-shadow: none; }
+    50% { box-shadow: inset 0 0 0 3px rgba(232, 31, 99, 0.28); }
+}
+
+.secao-destacada {
+    animation: destacarSecao 0.85s ease;
+}
 
 /* Sobre */
 .sobre { align-items: center; background: var(--branco); display: grid; gap: clamp(35px, 7vw, 100px); grid-template-columns: 1fr 1fr; padding: 100px 12%; }
@@ -98,7 +122,7 @@ footer p { font-size: 0.87rem; margin: 4px 0; }
 /* Modais Bootstrap */
 .modal-content { border: 0; border-radius: 14px; overflow: hidden; }
 .modal-produto { position: relative; }
-.modal-produto > img { height: 330px; object-fit: cover; object-position: center top; width: 100%; }
+.modal-produto > img { height: min(62vh, 520px); object-fit: cover; width: 100%; }
 .modal-produto .modal-body { padding: 25px; }
 .modal-produto h2 { color: var(--rosa-escuro); font-family: "Playfair Display", Georgia, serif; margin: 5px 0 10px; }
 .btn-fechar { background: var(--branco); border: 0; border-radius: 50%; font-size: 1.6rem; height: 38px; line-height: 1; position: absolute; right: 14px; top: 14px; width: 38px; z-index: 1; }
@@ -109,6 +133,7 @@ footer p { font-size: 0.87rem; margin: 4px 0; }
 .item-sacola span { color: var(--rosa); font-size: 0.88rem; }
 .sacola-vazia { color: var(--texto-suave); margin: 0; text-align: center; }
 .total-sacola { font-size: 1.05rem; margin: 20px 0 0; text-align: right; }
+.compra-confirmada { color: #2f7a50; font-size: 0.9rem; font-weight: 700; margin: 15px 0 0; min-height: 22px; text-align: center; }
 
 /* Responsividade */
 @media (max-width: 900px) {
@@ -116,7 +141,7 @@ footer p { font-size: 0.87rem; margin: 4px 0; }
     nav { order: 3; width: 100%; }
     nav ul { justify-content: center; }
     .grade-produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .produto > img { height: 280px; }
+    .produto > img { aspect-ratio: 3 / 4; }
     .sobre { padding: 80px 8%; }
 }
 
@@ -130,7 +155,7 @@ footer p { font-size: 0.87rem; margin: 4px 0; }
     .beneficios article:last-child { border-bottom: 0; }
     .produtos-destaque, .contato { padding: 70px 6%; }
     .grade-produtos, .sobre { grid-template-columns: 1fr; }
-    .produto > img { height: 320px; }
+    .produto > img { aspect-ratio: 3 / 4; }
     .sobre { gap: 30px; padding: 70px 6%; }
     .sobre > img { height: 310px; order: 2; }
 }

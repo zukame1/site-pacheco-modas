@@ -67,6 +67,9 @@
                 <button class="filtro-btn btn" type="button" data-filtro="vestidos">Vestidos</button>
                 <button class="filtro-btn btn" type="button" data-filtro="blusas">Blusas</button>
                 <button class="filtro-btn btn" type="button" data-filtro="calcas">Calças</button>
+                <button class="filtro-btn btn" type="button" data-filtro="saias">Saias</button>
+                <button class="filtro-btn btn" type="button" data-filtro="calcados">Calçados</button>
+                <button class="filtro-btn btn" type="button" data-filtro="conjuntos">Conjuntos</button>
             </div>
 
             <div class="grade-produtos">
@@ -102,6 +105,45 @@
                         <span class="categoria">Calças</span>
                         <h3>Calça Sofia</h3>
                         <p class="preco">R$ 109,90</p>
+                        <div class="acoes-produto">
+                            <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                            <button class="btn-sacola" type="button">Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="produto" data-categoria="saias" data-nome="Saia Liz" data-preco="89.90" data-imagem="img/saia-liz.jpg" data-descricao="Saia midi plissada em rosa suave, com movimento e leveza para combinações versáteis.">
+                    <img src="img/saia-liz.jpg" alt="Modelo usando a Saia Liz rosa">
+                    <div class="produto-conteudo">
+                        <span class="categoria">Saias</span>
+                        <h3>Saia Liz</h3>
+                        <p class="preco">R$ 89,90</p>
+                        <div class="acoes-produto">
+                            <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                            <button class="btn-sacola" type="button">Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="produto" data-categoria="calcados" data-nome="Salto Jade" data-preco="119.90" data-imagem="img/salto-jade.jpg" data-descricao="Salto feminino nude rosado, criado para trazer elegância e conforto às produções especiais.">
+                    <img src="img/salto-jade.jpg" alt="Modelo usando o Salto Jade nude rosado">
+                    <div class="produto-conteudo">
+                        <span class="categoria">Calçados</span>
+                        <h3>Salto Jade</h3>
+                        <p class="preco">R$ 119,90</p>
+                        <div class="acoes-produto">
+                            <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                            <button class="btn-sacola" type="button">Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="produto" data-categoria="conjuntos" data-nome="Conjunto Luna" data-preco="159.90" data-imagem="img/conjunto-luna.jpg" data-descricao="Conjunto de blazer e calça em rosa blush, perfeito para uma proposta moderna e sofisticada.">
+                    <img src="img/conjunto-luna.jpg" alt="Modelo usando o Conjunto Luna rosa">
+                    <div class="produto-conteudo">
+                        <span class="categoria">Conjuntos</span>
+                        <h3>Conjunto Luna</h3>
+                        <p class="preco">R$ 159,90</p>
                         <div class="acoes-produto">
                             <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
                             <button class="btn-sacola" type="button">Adicionar</button>
@@ -191,9 +233,11 @@
                     <ul id="listaSacola" class="lista-sacola"></ul>
                     <p id="sacolaVazia" class="sacola-vazia">Sua sacola ainda está vazia.</p>
                     <p class="total-sacola">Total: <strong id="totalSacola">R$ 0,00</strong></p>
+                    <p id="compraConfirmada" class="compra-confirmada" role="status" aria-live="polite"></p>
                 </div>
                 <div class="modal-footer">
                     <button id="limparSacola" class="btn btn-outline-secondary" type="button">Limpar sacola</button>
+                    <button id="finalizarCompra" class="botao-principal" type="button">Finalizar compra</button>
                     <button class="botao-principal" type="button" data-bs-dismiss="modal">Continuar comprando</button>
                 </div>
             </div>
