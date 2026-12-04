@@ -18,15 +18,9 @@ img { display: block; max-width: 100%; }
 section { scroll-margin-top: 96px; }
 
 /* Cabeçalho */
-.site-header { align-items: center; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(232, 31, 99, 0.08); display: flex; justify-content: space-between; padding: 18px 8%; position: sticky; top: 0; z-index: 100; }
 .logo { color: var(--texto); font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; text-decoration: none; }
 .logo span { color: var(--rosa); }
 .logo small { color: var(--texto-suave); display: block; font-family: "DM Sans", Arial, sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0; margin-top: 7px; }
-nav ul { display: flex; gap: 28px; list-style: none; }
-nav a { color: var(--texto); font-size: 0.92rem; font-weight: 700; text-decoration: none; transition: color 0.2s ease; }
-nav a:hover, nav a:focus-visible { color: var(--rosa); }
-.sacola-resumo { background: var(--rosa-suave); border: 1px solid rgba(232, 31, 99, 0.18); border-radius: 999px; color: var(--rosa-escuro); font-size: 0.85rem; font-weight: 700; padding: 9px 14px; }
-.sacola-resumo span { background: var(--rosa); border-radius: 50%; color: var(--branco); display: inline-grid; height: 20px; margin-left: 5px; place-items: center; width: 20px; }
 
 /* Banner */
 .banner { background: linear-gradient(120deg, #ffe5ee, #f7acc8 55%, #f8bed2); min-height: 520px; padding: 110px 8%; position: relative; text-align: center; }
@@ -42,12 +36,6 @@ nav a:hover, nav a:focus-visible { color: var(--rosa); }
 .botao-principal:hover, .botao-principal:focus-visible { background: var(--rosa-escuro); border-color: var(--rosa-escuro); color: var(--branco); transform: translateY(-2px); }
 
 /* Benefícios */
-.beneficios { background: var(--branco); display: grid; grid-template-columns: repeat(3, 1fr); margin: -30px auto 0; max-width: min(1120px, 84%); position: relative; z-index: 2; }
-.beneficios article { border-right: 1px solid #f1dce5; padding: 25px 35px; }
-.beneficios article:last-child { border-right: none; }
-.beneficios strong, .beneficios span { display: block; }
-.beneficios strong { color: var(--rosa-escuro); font-size: 0.95rem; }
-.beneficios span { color: var(--texto-suave); font-size: 0.82rem; }
 
 /* Produtos */
 .produtos-destaque, .contato { padding: 100px 8%; }
@@ -57,7 +45,6 @@ nav a:hover, nav a:focus-visible { color: var(--rosa); }
 .filtros { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 38px; }
 .filtro-btn { background: var(--branco); border: 1px solid #edb5ca; border-radius: 999px; color: var(--rosa-escuro); font-size: 0.88rem; font-weight: 700; padding: 9px 18px; }
 .filtro-btn:hover, .filtro-btn.ativo { background: var(--rosa); border-color: var(--rosa); color: var(--branco); }
-.grade-produtos { display: grid; gap: 26px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 auto; max-width: 1220px; }
 .produto { background: var(--branco); border: 1px solid #f7e5ec; border-radius: 14px; box-shadow: var(--sombra); overflow: hidden; text-align: left; transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .produto:hover { box-shadow: 0 20px 40px rgba(95, 32, 56, 0.18); transform: translateY(-6px); }
 .produto > img {
@@ -96,15 +83,12 @@ nav a:hover, nav a:focus-visible { color: var(--rosa); }
 }
 
 /* Sobre */
-.sobre { align-items: center; background: var(--branco); display: grid; gap: clamp(35px, 7vw, 100px); grid-template-columns: 1fr 1fr; padding: 100px 12%; }
-.sobre > img { border-radius: 14px; box-shadow: var(--sombra); height: 430px; object-fit: cover; width: 100%; }
 .sobre-texto p:not(.eyebrow) { color: var(--texto-suave); margin-bottom: 16px; }
 .link-texto { color: var(--rosa-escuro); font-weight: 700; text-decoration: none; }
 .link-texto:hover { color: var(--rosa); }
 
 /* Formulário */
 .contato { background: var(--rosa-suave); }
-#formContato { background: var(--branco); border-radius: 14px; box-shadow: var(--sombra); display: grid; gap: 18px; margin: 0 auto; max-width: 680px; padding: clamp(25px, 5vw, 45px); }
 .campo-formulario { display: grid; gap: 7px; }
 .campo-formulario label { color: var(--rosa-escuro); font-size: 0.9rem; font-weight: 700; }
 .campo-formulario input, .campo-formulario textarea { border: 1px solid #e9b7c9; border-radius: 7px; outline: none; padding: 12px; resize: vertical; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
@@ -135,27 +119,77 @@ footer p { font-size: 0.87rem; margin: 4px 0; }
 .total-sacola { font-size: 1.05rem; margin: 20px 0 0; text-align: right; }
 .compra-confirmada { color: #2f7a50; font-size: 0.9rem; font-weight: 700; margin: 15px 0 0; min-height: 22px; text-align: center; }
 
+/* ==========================================================================
+   Ajustes N2: Bootstrap (navbar, grid, cards) integrado ao CSS próprio
+   ========================================================================== */
+
+/* Cabeçalho com navbar do Bootstrap */
+.site-header { background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(232, 31, 99, 0.08); padding: 14px 8%; position: sticky; top: 0; z-index: 100; }
+.site-header .navbar { padding: 0; }
+.site-header .nav-link { color: var(--texto); font-size: 0.92rem; font-weight: 700; padding: 0.5rem 0; transition: color 0.2s ease; }
+.site-header .nav-link:hover, .site-header .nav-link:focus-visible, .site-header .nav-link.active { color: var(--rosa); }
+.site-header .navbar-toggler { border-color: rgba(232, 31, 99, 0.35); color: var(--rosa-escuro); padding: 6px 10px; }
+.site-header .navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(232, 31, 99, 0.18); }
+.sacola-resumo { align-items: center; background: var(--rosa-suave); border: 1px solid rgba(232, 31, 99, 0.18); border-radius: 999px; color: var(--rosa-escuro); display: inline-flex; font-size: 0.85rem; font-weight: 700; gap: 6px; padding: 8px 14px; }
+.sacola-resumo span { background: var(--rosa); border-radius: 50%; color: var(--branco); display: inline-grid; height: 20px; place-items: center; width: 20px; }
+.btn-remover { background: transparent; border: 0; color: var(--texto-suave); margin-left: auto; padding: 6px; }
+.btn-remover:hover { color: #c92a47; }
+
+/* Cabeçalho das páginas internas */
+.cabecalho-pagina { background: linear-gradient(120deg, #ffe5ee, #f7acc8 55%, #f8bed2); padding: 80px 8%; text-align: center; }
+.cabecalho-pagina h1 { color: var(--rosa-escuro); font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.045em; line-height: 1.1; margin-bottom: 10px; }
+.cabecalho-pagina p:last-child { margin: 0 auto; max-width: 560px; }
+
+/* Benefícios (grid do Bootstrap) */
+.beneficios { background: var(--branco); margin: -30px auto 0; max-width: min(1120px, 84%); position: relative; z-index: 2; }
+.beneficios article { align-items: center; display: flex; gap: 14px; padding: 25px 30px; }
+.beneficios i { color: var(--rosa); font-size: 1.7rem; }
+.beneficios strong, .beneficios span { display: block; }
+.beneficios strong { color: var(--rosa-escuro); font-size: 0.95rem; }
+.beneficios span { color: var(--texto-suave); font-size: 0.82rem; }
+@media (min-width: 768px) { .beneficios .col-md-4 + .col-md-4 { border-left: 1px solid #f1dce5; } }
+
+/* Produtos (cards e grid do Bootstrap) */
+.grade-produtos { margin: 0 auto; max-width: 1220px; }
+.produto.card { --bs-card-border-color: #f7e5ec; }
+.link-todos { margin-top: 38px; text-align: center; }
+
+/* Sobre */
+.sobre { background: var(--branco); padding: 100px 8%; }
+.sobre .container { max-width: 1100px; }
+.sobre img { border-radius: 14px; box-shadow: var(--sombra); height: 430px; object-fit: cover; width: 100%; }
+.valores { padding: 90px 8%; }
+.valor { border: 1px solid #f7e5ec; border-radius: 14px; box-shadow: var(--sombra); height: 100%; padding: 28px; }
+.valor i { color: var(--rosa); font-size: 1.8rem; }
+.valor h3 { color: var(--rosa-escuro); font-family: "Playfair Display", Georgia, serif; font-size: 1.35rem; margin: 10px 0 6px; }
+.valor p { color: var(--texto-suave); margin: 0; }
+
+/* Formulário (grid do Bootstrap) */
+#formContato { background: var(--branco); border-radius: 14px; box-shadow: var(--sombra); margin: 0 auto; max-width: 680px; padding: clamp(25px, 5vw, 45px); }
+#formContato .botao-principal { margin-top: 6px; }
+.info-contato { color: var(--texto-suave); margin: 28px auto 0; max-width: 680px; text-align: center; }
+.info-contato i { color: var(--rosa); margin-right: 6px; }
+.info-contato a { color: var(--rosa-escuro); font-weight: 700; }
+.chamada-contato { background: var(--branco); padding: 80px 8%; text-align: center; }
+
 /* Responsividade */
 @media (max-width: 900px) {
-    .site-header { flex-wrap: wrap; gap: 16px; }
-    nav { order: 3; width: 100%; }
-    nav ul { justify-content: center; }
-    .grade-produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .produto > img { aspect-ratio: 3 / 4; }
     .sobre { padding: 80px 8%; }
 }
 
+@media (max-width: 767.98px) {
+    .site-header .navbar-nav { padding: 12px 0 4px; text-align: center; }
+    .beneficios article { border-bottom: 1px solid #f1dce5; justify-content: center; }
+    .beneficios .col-md-4:last-child article { border-bottom: 0; }
+}
+
 @media (max-width: 620px) {
-    .site-header { justify-content: center; padding: 18px 6%; text-align: center; }
+    .site-header { padding: 14px 6%; }
     .logo small { margin-top: 5px; }
-    nav ul { flex-wrap: wrap; gap: 12px 18px; }
     .banner { min-height: auto; padding: 90px 7%; }
-    .beneficios { grid-template-columns: 1fr; margin-top: 0; max-width: 100%; }
-    .beneficios article { border-bottom: 1px solid #f1dce5; border-right: 0; text-align: center; }
-    .beneficios article:last-child { border-bottom: 0; }
+    .beneficios { margin-top: 0; max-width: 100%; }
     .produtos-destaque, .contato { padding: 70px 6%; }
-    .grade-produtos, .sobre { grid-template-columns: 1fr; }
-    .produto > img { aspect-ratio: 3 / 4; }
-    .sobre { gap: 30px; padding: 70px 6%; }
-    .sobre > img { height: 310px; order: 2; }
+    .sobre { padding: 70px 6%; }
+    .sobre img { height: 310px; }
+    .cabecalho-pagina { padding: 60px 6%; }
 }

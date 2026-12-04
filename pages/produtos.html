@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de moda feminina da Pacheco Modas: vestidos, blusas, calças, saias, calçados e conjuntos.">
+    <title>Produtos | Pacheco Modas</title>
+
+    <!-- Bootstrap 5: navbar, grid, cards, modais e utilitários -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Plug-in/biblioteca: Bootstrap Icons (ícones) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- CSS próprio -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Cabeçalho com navbar Bootstrap -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md" aria-label="Navegação principal">
+            <a class="logo navbar-brand" href="../index.html" aria-label="Ir para o início da Pacheco Modas">
+                <span>Pacheco</span> Modas
+                <small>Seu estilo, sua essência.</small>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-md-3">
+                <button class="sacola-resumo" type="button" data-bs-toggle="modal" data-bs-target="#modalSacola" aria-label="Abrir sacola">
+                    <i class="bi bi-bag" aria-hidden="true"></i> Sacola <span id="contadorSacola">0</span>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+                    <i class="bi bi-list fs-4" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-center order-md-2" id="menuPrincipal">
+                <ul class="navbar-nav gap-md-4">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="produtos.html">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre nós</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cabecalho-pagina">
+            <p class="eyebrow">Coleção 2026</p>
+            <h1>Nossos produtos</h1>
+            <p>Escolha uma categoria para encontrar a peça ideal.</p>
+        </section>
+
+        <!-- Catálogo com filtro jQuery -->
+        <section class="produtos-destaque" id="produtos">
+            <div class="filtros" role="group" aria-label="Filtrar produtos por categoria">
+                <button class="filtro-btn ativo btn" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button class="filtro-btn btn" type="button" data-filtro="vestidos" aria-pressed="false">Vestidos</button>
+                <button class="filtro-btn btn" type="button" data-filtro="blusas" aria-pressed="false">Blusas</button>
+                <button class="filtro-btn btn" type="button" data-filtro="calcas" aria-pressed="false">Calças</button>
+                <button class="filtro-btn btn" type="button" data-filtro="saias" aria-pressed="false">Saias</button>
+                <button class="filtro-btn btn" type="button" data-filtro="calcados" aria-pressed="false">Calçados</button>
+                <button class="filtro-btn btn" type="button" data-filtro="conjuntos" aria-pressed="false">Conjuntos</button>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 grade-produtos">
+                <div class="col">
+                    <article class="produto card h-100" data-categoria="vestidos" data-nome="Vestido Aurora" data-preco="129.90" data-imagem="../img/vestido-aurora.jpg" data-descricao="Vestido midi rosa com mangas delicadas e caimento leve.">
+                        <img src="../img/vestido-aurora.jpg" alt="Modelo usando o Vestido Aurora rosa" loading="lazy">
+                        <div class="produto-conteudo card-body">
+                            <span class="categoria">Vestidos</span>
+                            <h3>Vestido Aurora</h3>
+                            <p class="preco">R$ 129,90</p>
+                            <div class="acoes-produto">
+                                <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                                <button class="btn-sacola" type="button">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="produto card h-100" data-categoria="blusas" data-nome="Blusa Bella" data-preco="79.90" data-imagem="../img/blusa-bella.jpg" data-descricao="Blusa floral em tons suaves, ideal para combinações elegantes.">
+                        <img src="../img/blusa-bella.jpg" alt="Modelo usando a Blusa Bella floral" loading="lazy">
+                        <div class="produto-conteudo card-body">
+                            <span class="categoria">Blusas</span>
+                            <h3>Blusa Bella</h3>
+                            <p class="preco">R$ 79,90</p>
+                            <div class="acoes-produto">
+                                <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                                <button class="btn-sacola" type="button">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="produto card h-100" data-categoria="calcas" data-nome="Calça Sofia" data-preco="109.90" data-imagem="../img/calca-sofia.jpg" data-descricao="Calça de alfaiataria rosa com cintura alta e acabamento sofisticado.">
+                        <img src="../img/calca-sofia.jpg" alt="Modelo usando a Calça Sofia rosa" loading="lazy">
+                        <div class="produto-conteudo card-body">
+                            <span class="categoria">Calças</span>
+                            <h3>Calça Sofia</h3>
+                            <p class="preco">R$ 109,90</p>
+                            <div class="acoes-produto">
+                                <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                                <button class="btn-sacola" type="button">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="produto card h-100" data-categoria="saias" data-nome="Saia Liz" data-preco="89.90" data-imagem="../img/saia-liz.jpg" data-descricao="Saia midi plissada em rosa suave, com movimento e leveza para combinações versáteis.">
+                        <img src="../img/saia-liz.jpg" alt="Modelo usando a Saia Liz rosa" loading="lazy">
+                        <div class="produto-conteudo card-body">
+                            <span class="categoria">Saias</span>
+                            <h3>Saia Liz</h3>
+                            <p class="preco">R$ 89,90</p>
+                            <div class="acoes-produto">
+                                <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                                <button class="btn-sacola" type="button">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="produto card h-100" data-categoria="calcados" data-nome="Salto Jade" data-preco="119.90" data-imagem="../img/salto-jade.jpg" data-descricao="Salto feminino nude rosado, criado para trazer elegância e conforto às produções especiais.">
+                        <img src="../img/salto-jade.jpg" alt="Modelo usando o Salto Jade nude rosado" loading="lazy">
+                        <div class="produto-conteudo card-body">
+                            <span class="categoria">Calçados</span>
+                            <h3>Salto Jade</h3>
+                            <p class="preco">R$ 119,90</p>
+                            <div class="acoes-produto">
+                                <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                                <button class="btn-sacola" type="button">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="produto card h-100" data-categoria="conjuntos" data-nome="Conjunto Luna" data-preco="159.90" data-imagem="../img/conjunto-luna.jpg" data-descricao="Conjunto de blazer e calça em rosa blush, perfeito para uma proposta moderna e sofisticada.">
+                        <img src="../img/conjunto-luna.jpg" alt="Modelo usando o Conjunto Luna rosa" loading="lazy">
+                        <div class="produto-conteudo card-body">
+                            <span class="categoria">Conjuntos</span>
+                            <h3>Conjunto Luna</h3>
+                            <p class="preco">R$ 159,90</p>
+                            <div class="acoes-produto">
+                                <button class="btn-detalhes" type="button" data-bs-toggle="modal" data-bs-target="#modalProduto">Ver detalhes</button>
+                                <button class="btn-sacola" type="button">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <p id="semProdutos" class="sem-produtos" hidden>Nenhum produto encontrado nesta categoria.</p>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <a class="logo logo-rodape" href="../index.html"><span>Pacheco</span> Modas</a>
+        <p>Seu estilo, sua essência.</p>
+        <p>© 2026 Pacheco Modas. Projeto de Jakson Pacheco.</p>
+        <p>Email: jaksonrkk15@gmail.com.</p>
+    </footer>
+
+    <!-- Modal Bootstrap: detalhes do produto -->
+    <div class="modal fade" id="modalProduto" tabindex="-1" aria-labelledby="modalProdutoTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-produto">
+                <button type="button" class="btn-fechar" data-bs-dismiss="modal" aria-label="Fechar">×</button>
+                <img id="modalProdutoImagem" src="" alt="">
+                <div class="modal-body">
+                    <span id="modalProdutoCategoria" class="categoria"></span>
+                    <h2 id="modalProdutoTitulo"></h2>
+                    <p id="modalProdutoDescricao"></p>
+                    <p id="modalProdutoPreco" class="preco"></p>
+                    <button id="modalAdicionarSacola" class="botao-principal" type="button" data-bs-dismiss="modal">Adicionar à sacola</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bootstrap: sacola -->
+    <div class="modal fade" id="modalSacola" tabindex="-1" aria-labelledby="modalSacolaTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-sacola">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-4" id="modalSacolaTitulo">Sua sacola</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="listaSacola" class="lista-sacola"></ul>
+                    <p id="sacolaVazia" class="sacola-vazia">Sua sacola ainda está vazia.</p>
+                    <p class="total-sacola">Total: <strong id="totalSacola">R$ 0,00</strong></p>
+                    <p id="compraConfirmada" class="compra-confirmada" role="status" aria-live="polite"></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="limparSacola" class="btn btn-outline-secondary" type="button">Limpar sacola</button>
+                    <button id="finalizarCompra" class="botao-principal" type="button">Finalizar compra</button>
+                    <button class="botao-principal" type="button" data-bs-dismiss="modal">Continuar comprando</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: jQuery, plug-in jQuery Mask, Bootstrap e script próprio -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

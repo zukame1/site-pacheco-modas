@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fale com a Pacheco Modas: envie sua mensagem pelo formulário de contato.">
+    <title>Contato | Pacheco Modas</title>
+
+    <!-- Bootstrap 5: navbar, grid, cards, modais e utilitários -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Plug-in/biblioteca: Bootstrap Icons (ícones) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- CSS próprio -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Cabeçalho com navbar Bootstrap -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md" aria-label="Navegação principal">
+            <a class="logo navbar-brand" href="../index.html" aria-label="Ir para o início da Pacheco Modas">
+                <span>Pacheco</span> Modas
+                <small>Seu estilo, sua essência.</small>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-md-3">
+                <button class="sacola-resumo" type="button" data-bs-toggle="modal" data-bs-target="#modalSacola" aria-label="Abrir sacola">
+                    <i class="bi bi-bag" aria-hidden="true"></i> Sacola <span id="contadorSacola">0</span>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+                    <i class="bi bi-list fs-4" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-center order-md-2" id="menuPrincipal">
+                <ul class="navbar-nav gap-md-4">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre nós</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cabecalho-pagina">
+            <p class="eyebrow">Vamos conversar?</p>
+            <h1>Entre em contato</h1>
+            <p>Envie sua mensagem e retornaremos assim que possível.</p>
+        </section>
+
+        <!-- Formulário com validação JavaScript e máscara de telefone (plug-in) -->
+        <section class="contato" id="contato">
+            <form id="formContato" class="row g-3" novalidate>
+                <div class="campo-formulario col-12">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="erroNome">
+                    <small class="mensagem-erro" id="erroNome"></small>
+                </div>
+                <div class="campo-formulario col-md-6">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erroEmail">
+                    <small class="mensagem-erro" id="erroEmail"></small>
+                </div>
+                <div class="campo-formulario col-md-6">
+                    <label for="telefone">Telefone (opcional)</label>
+                    <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(00) 00000-0000" aria-describedby="erroTelefone">
+                    <small class="mensagem-erro" id="erroTelefone"></small>
+                </div>
+                <div class="campo-formulario col-12">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" aria-describedby="erroMensagem"></textarea>
+                    <small class="mensagem-erro" id="erroMensagem"></small>
+                </div>
+                <div class="col-12 text-center">
+                    <button class="botao-principal" type="submit">Enviar mensagem</button>
+                    <p class="sucesso-envio" id="sucessoEnvio" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+            <p class="info-contato"><i class="bi bi-envelope" aria-hidden="true"></i>Prefere e-mail? Escreva para <a href="mailto:jaksonrkk15@gmail.com">jaksonrkk15@gmail.com</a></p>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <a class="logo logo-rodape" href="../index.html"><span>Pacheco</span> Modas</a>
+        <p>Seu estilo, sua essência.</p>
+        <p>© 2026 Pacheco Modas. Projeto de Jakson Pacheco.</p>
+        <p>Email: jaksonrkk15@gmail.com.</p>
+    </footer>
+
+    <!-- Modal Bootstrap: detalhes do produto -->
+    <div class="modal fade" id="modalProduto" tabindex="-1" aria-labelledby="modalProdutoTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-produto">
+                <button type="button" class="btn-fechar" data-bs-dismiss="modal" aria-label="Fechar">×</button>
+                <img id="modalProdutoImagem" src="" alt="">
+                <div class="modal-body">
+                    <span id="modalProdutoCategoria" class="categoria"></span>
+                    <h2 id="modalProdutoTitulo"></h2>
+                    <p id="modalProdutoDescricao"></p>
+                    <p id="modalProdutoPreco" class="preco"></p>
+                    <button id="modalAdicionarSacola" class="botao-principal" type="button" data-bs-dismiss="modal">Adicionar à sacola</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bootstrap: sacola -->
+    <div class="modal fade" id="modalSacola" tabindex="-1" aria-labelledby="modalSacolaTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-sacola">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-4" id="modalSacolaTitulo">Sua sacola</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="listaSacola" class="lista-sacola"></ul>
+                    <p id="sacolaVazia" class="sacola-vazia">Sua sacola ainda está vazia.</p>
+                    <p class="total-sacola">Total: <strong id="totalSacola">R$ 0,00</strong></p>
+                    <p id="compraConfirmada" class="compra-confirmada" role="status" aria-live="polite"></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="limparSacola" class="btn btn-outline-secondary" type="button">Limpar sacola</button>
+                    <button id="finalizarCompra" class="botao-principal" type="button">Finalizar compra</button>
+                    <button class="botao-principal" type="button" data-bs-dismiss="modal">Continuar comprando</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: jQuery, plug-in jQuery Mask, Bootstrap e script próprio -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>
