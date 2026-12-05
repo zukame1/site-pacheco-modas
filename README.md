@@ -53,6 +53,28 @@ Não é necessário servidor: o projeto roda direto no navegador.
 - **Contato (`pages/contato.html`)**: formulário com mensagens de erro em tempo real e confirmação de envio.
 - **Modais (todas as páginas)**: detalhes do produto e sacola de compras.
 
+## Evidências visuais
+
+### Página inicial — desktop
+
+![Página inicial da Pacheco Modas no computador](img/prints/tela-inicial.png)
+
+### Filtros do catálogo
+
+![Página de produtos com filtros por categoria](img/prints/filtros.png)
+
+### Sacola de compras
+
+![Modal da sacola de compras](img/prints/sacola.png)
+
+### Responsividade — celular
+
+![Página inicial no celular](img/prints/tela-inicial-celular.jpeg)
+
+![Página Sobre nós no celular](img/prints/sobre-celular.jpeg)
+
+![Sacola de compras no celular](img/prints/sacola-celular.jpeg)
+
 ## Estrutura de pastas
 
 ```text
@@ -63,6 +85,11 @@ site-pacheco-modas/
 │   ├── blusa-bella.jpg
 │   ├── calca-sofia.jpg
 │   ├── conjunto-luna.jpg
+│   ├── prints/
+│   │   ├── filtros.png
+│   │   ├── sacola.png
+│   │   ├── tela-inicial.png
+│   │   └── ...
 │   ├── saia-liz.jpg
 │   ├── salto-jade.jpg
 │   ├── sobre-pacheco-modas.jpg
